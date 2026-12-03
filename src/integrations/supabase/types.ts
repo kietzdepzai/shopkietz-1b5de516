@@ -32,6 +32,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_password: string
           account_username: string
@@ -77,6 +78,7 @@ export type Database = {
           slug: string
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -103,6 +105,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -128,6 +131,7 @@ export type Database = {
           is_active: boolean
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_categories?: string[]
           created_at?: string
@@ -159,6 +163,7 @@ export type Database = {
           min_order_amount: number
           used_count: number
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -195,6 +200,7 @@ export type Database = {
           title: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -227,6 +233,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_info?: string | null
           created_at?: string
@@ -260,6 +267,7 @@ export type Database = {
           product_id: string
           sold_to_order_id: string | null
         }
+        ComputedFields: never
         Insert: {
           account_info: string
           created_at?: string
@@ -296,7 +304,7 @@ export type Database = {
       products: {
         Row: {
           account_info: string | null
-          boost_packages: Json
+          boost_packages: NonNullable<Json>
           category: string
           created_at: string
           description: string | null
@@ -309,9 +317,10 @@ export type Database = {
           stock: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           account_info?: string | null
-          boost_packages?: Json
+          boost_packages?: NonNullable<Json>
           category?: string
           created_at?: string
           description?: string | null
@@ -326,7 +335,7 @@ export type Database = {
         }
         Update: {
           account_info?: string | null
-          boost_packages?: Json
+          boost_packages?: NonNullable<Json>
           category?: string
           created_at?: string
           description?: string | null
@@ -355,6 +364,7 @@ export type Database = {
           user_id: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           balance?: number
@@ -390,6 +400,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           key: string
@@ -418,6 +429,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           card_result?: string | null
@@ -452,6 +464,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -473,7 +486,10 @@ export type Database = {
         Args: { p_admin_note: string; p_order_id: string; p_refund: boolean }
         Returns: Json
       }
-      generate_transfer_code: { Args: never; Returns: string }
+      generate_transfer_code: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_email_by_username: { Args: { p_username: string }; Returns: string }
       get_recent_purchases: {
         Args: { limit_count?: number }
