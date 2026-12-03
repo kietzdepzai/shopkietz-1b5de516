@@ -9,7 +9,7 @@ const badges = [
 
 const Hero = () => {
   return (
-    <section className="relative overflow-hidden rounded-3xl glass-panel neon-edge">
+    <section className="relative mx-auto w-full max-w-4xl overflow-hidden rounded-3xl glass-panel neon-edge">
       <div className="absolute inset-0 hero-aurora" aria-hidden="true" />
       <div className="absolute inset-0 hero-grid-lines" aria-hidden="true" />
 
