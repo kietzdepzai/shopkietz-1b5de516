@@ -18,3 +18,5 @@
 - [x] Thêm chuyển động vào/ánh sáng quét nhẹ khi rê chuột trên thẻ sản phẩm; tôn trọng giảm chuyển động.
 
 - [x] Thu gọn thẻ sản phẩm và gom sản phẩm cùng danh mục thành nhóm trên trang chủ.
+
+- [ ] Thêm mục mua Robux với rate admin chỉnh được, tên Roblox khách nhập và đơn giao qua admin.
