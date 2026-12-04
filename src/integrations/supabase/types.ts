@@ -558,6 +558,10 @@ export type Database = {
         }
         Returns: Json
       }
+      purchase_robux: {
+        Args: { p_amount: number; p_roblox_username: string }
+        Returns: Json
+      }
       username_available: { Args: { p_username: string }; Returns: boolean }
     }
     Enums: {
