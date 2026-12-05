@@ -14,6 +14,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Package, ArrowRight } from "lucide-react";
 import { useShopLayout } from "@/contexts/ShopLayoutContext";
 import ProductCard from "@/components/ProductCard";
+import RobuxPurchaseSection from "@/components/RobuxPurchaseSection";
 
 type Category = { id: string; name: string; slug: string; image_url: string | null; sort_order: number };
 type Product = { id: string; name: string; price: number; category: string; image_url: string | null; stock: number; description: string | null; product_type?: string };
@@ -58,6 +59,7 @@ const Index = () => {
 
         <Hero />
         <WelcomePanel />
+        <RobuxPurchaseSection />
 
         <div id="danh-muc" className="flex items-center justify-between gap-3 scroll-mt-24">
           <div>

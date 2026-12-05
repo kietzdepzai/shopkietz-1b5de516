@@ -3,6 +3,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { Save, Loader2, FileText, Image as ImageIcon, Bold, Italic, Type, Palette } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import ImagePasteUpload from "@/components/ImagePasteUpload";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 const AdminShopSettings = () => {
   const { toast } = useToast();
@@ -12,6 +14,7 @@ const AdminShopSettings = () => {
   const [popupEnabled, setPopupEnabled] = useState(false);
   const [popupTitle, setPopupTitle] = useState("Thông báo");
   const [popupContent, setPopupContent] = useState("");
+  const [robuxRate, setRobuxRate] = useState("150");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
@@ -30,11 +33,17 @@ const AdminShopSettings = () => {
       setPopupEnabled(map["welcome_popup_enabled"] === "true");
       setPopupTitle(map["welcome_popup_title"] || "Thông báo");
       setPopupContent(map["welcome_popup_content"] || "");
+      setRobuxRate(map["robux_rate"] || "150");
       setLoading(false);
     });
   }, []);
 
   const handleSave = async () => {
+    const parsedRobuxRate = Number(robuxRate);
+    if (!Number.isSafeInteger(parsedRobuxRate) || parsedRobuxRate < 1 || parsedRobuxRate > 999_999_999) {
+      toast({ title: "Rate Robux không hợp lệ", description: "Nhập số nguyên từ 1 đến 999.999.999đ/RB.", variant: "destructive" });
+      return;
+    }
     setSaving(true);
     const now = new Date().toISOString();
     await Promise.all([
@@ -45,6 +54,7 @@ const AdminShopSettings = () => {
       supabase.from("shop_settings").upsert({ key: "welcome_popup_title", value: popupTitle, updated_at: now }, { onConflict: "key" }),
       supabase.from("shop_settings").upsert({ key: "welcome_popup_content", value: popupContent, updated_at: now }, { onConflict: "key" }),
       supabase.from("shop_settings").upsert({ key: "welcome_popup_version", value: String(Date.now()), updated_at: now }, { onConflict: "key" }),
+      supabase.from("shop_settings").upsert({ key: "robux_rate", value: String(parsedRobuxRate), updated_at: now }, { onConflict: "key" }),
     ]);
     setSaving(false);
     toast({ title: "✅ Đã lưu cài đặt shop!" });
@@ -112,6 +122,24 @@ const AdminShopSettings = () => {
 
       </div>
 
+      <div className="bg-card border border-border rounded-xl p-4 sm:p-6 space-y-3">
+        <h2 className="font-display text-lg font-bold text-primary">CÀI ĐẶT RATE ROBUX</h2>
+        <p className="text-sm text-muted-foreground">Giá tính cho 1 Robux, đơn vị đồng. Ví dụ rate 150đ: 150.000đ tương ứng 1.000 RB.</p>
+        <div className="max-w-sm space-y-1.5">
+          <label htmlFor="admin-robux-rate" className="text-sm font-medium text-foreground">Rate (đ / RB)</label>
+          <Input
+            id="admin-robux-rate"
+            type="number"
+            min={1}
+            max={999999999}
+            step={1}
+            value={robuxRate}
+            onChange={(event) => setRobuxRate(event.target.value)}
+            className="bg-muted"
+          />
+        </div>
+      </div>
+
       <div className="bg-card border border-border rounded-xl p-4 sm:p-6 space-y-4">
         <h2 className="font-display text-lg font-bold text-primary">🔔 Thông báo Popup (hiện khi vào trang chủ)</h2>
         <label className="flex items-center gap-2 text-sm text-foreground">
@@ -138,11 +166,11 @@ const AdminShopSettings = () => {
         )}
       </div>
 
-      <button onClick={handleSave} disabled={saving}
-        className="flex items-center gap-2 px-6 py-2.5 gradient-primary text-primary-foreground rounded-lg text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50">
+      <Button onClick={handleSave} disabled={saving}
+        className="flex items-center gap-2 gradient-primary text-primary-foreground rounded-lg text-sm font-semibold hover:opacity-90 transition-opacity">
         {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
         {saving ? "Đang lưu..." : "Lưu thay đổi"}
-      </button>
+      </Button>
     </div>
   );
 };
